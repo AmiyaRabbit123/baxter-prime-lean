@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BaxterPrime.powerset_embedding",
+    "BaxterPrime.infinite_prime_chain",
+    "BaxterPrime.zero_power",
+    "BaxterPrime.killed_power",
+    "BaxterPrime.radical_contains_image"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
