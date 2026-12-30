@@ -1,0 +1,73 @@
+version: "v0.4"
+project:
+  name: "Stable prime ideals in free commutative Rota-Baxter algebras"
+  description: >-
+    Over any field of nonzero Rota-Baxter weight, the stable prime ideals
+    of the free algebra on one generator contain an order copy of the
+    power set of the natural numbers. At weight zero, a separate power
+    identity shows that in positive characteristic every radical ideal
+    contains the image of the operator.
+  authors: ["PeiFeng Zeng"]
+  responsible_maintainers: ["PeiFeng Zeng"]
+  license: "CC-BY-4.0"
+classification:
+  arxiv: ["math.AC"]
+  msc2020: ["13A15", "13E05", "17B38"]
+sources:
+  - title: "Stable prime ideals in free commutative Rota-Baxter algebras"
+    type: "paper"
+    authors: ["PeiFeng Zeng"]
+    relationship: "formalizes"
+    location: "Companion manuscript, 30 December 2026, finite Laurent polynomial proof and zero-weight power lemma"
+    note: "Manuscript and formalization developed together. No claim of priority."
+  - title: "Problems in Rota-Baxter Algebras"
+    authors: ["Li Guo"]
+    type: "book"
+    relationship: "background"
+    location: "10,000 Scientific Problems: Mathematics, Science Press, 2009, pp. 492-493, question (2)"
+  - title: "Ascending chain conditions in free Baxter algebras"
+    authors: ["Li Guo"]
+    type: "paper"
+    id: "https://doi.org/10.1142/S0218196702001152"
+    relationship: "background"
+    location: "Section 4, especially Corollary 4.5"
+related_formalizations: []
+status:
+  scope: >-
+    One generator, arbitrary field, nonzero weight: order embedding and strict
+    chain. Arbitrary commutative algebras over fields, weight zero: three
+    statements about powers and the operator image. Freeness is the standard
+    universal property, not a construction of a free object.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and Mathlib v4.36.0, strict local file check and axiom reports."
+      cost:
+        wall_time: "Not separately tracked"
+        spend_usd: "Not tracked"
+        hardware: "Windows workstation; hosted model inference"
+      prompting_notes: "The contributor supplied a collection of problems and requested problem selection and a solution."
+  spend_usd: "Not tracked"
+  notes: "Primarily AI-generated. Codex selected the problem, developed arguments, wrote proofs and drafted the text."
+fidelity:
+  divergences: >-
+    The proof uses finite Laurent polynomials. The stronger ideal embedding,
+    characteristic-zero integration, quotient identification and classification
+    over base rings are prose arguments, not targets of this comparison.
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "No part has been checked and understood by a human. Automated checks are not peer review."
+alignment:
+  statements:
+    - {source: "Power-set order embedding", lean: "BaxterPrime.powerset_embedding", module: "Solution", status: "proved"}
+    - {source: "Strictly increasing sequence of stable primes", lean: "BaxterPrime.infinite_prime_chain", module: "Solution", status: "proved"}
+    - {source: "Power identity in weight zero", lean: "BaxterPrime.zero_power", module: "Solution", status: "proved"}
+    - {source: "Vanishing power in positive characteristic", lean: "BaxterPrime.killed_power", module: "Solution", status: "proved"}
+    - {source: "Containment in every radical ideal", lean: "BaxterPrime.radical_contains_image", module: "Solution", status: "proved"}
+acknowledgements: "The question is due to Li Guo. Proofs use Lean and Mathlib."
